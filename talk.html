@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يلا نتكلم - لغة الأساطير 🔄</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+            --accent: #38bdf8;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            transition: all 0.5s ease;
+        }
+
+        /* حاوية البرنامج الزجاجية */
+        .glass-card {
+            background: var(--card);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 { font-size: 2rem; margin-bottom: 20px; color: var(--accent); text-shadow: 0 0 15px var(--accent); }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            background: rgba(0,0,0,0.2);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+            resize: none;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        textarea:focus { border-color: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+        .btn-group { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-speak { background: #4ade80; color: #000; }
+        .btn-reverse { background: var(--accent); color: #000; }
+        .btn-theme { background: #ffffff; color: #000; width: 100%; margin-top: 10px; }
+
+        button:hover { transform: translateY(-3px); filter: brightness(1.2); }
+
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            min-height: 50px;
+            word-break: break-all;
+            font-size: 20px;
+            color: var(--accent);
+        }
+
+        /* أنماط الألوان */
+        .white-theme { --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --accent: #2563eb; }
+        .white-theme textarea { color: #000; background: #e2e8f0; }
+        
+        .black-theme { --bg: #000000; --card: #111111; --text: #ffffff; --accent: #00ff00; }
+        
+        .party-theme { --bg: #2e0249; --card: #570a57; --text: #ffffff; --accent: #ff00cc; }
+    </style>
+</head>
+<body id="mainBody">
+
+    <div class="glass-card">
+        <h1>🗣️ يلا نتكلم</h1>
+        
+        <textarea id="userInput" placeholder="اكتب كلامك هنا يا أسطورة..."></textarea>
+
+        <div class="btn-group">
+            <button class="btn-speak" onclick="speakText()">🔊 اسمع الكلام</button>
+            <button class="btn-reverse" onclick="reverseText()">🔄 اعكس الكلام</button>
+            <button class="btn-theme" onclick="changeTheme()">🎨 تغيير الديزاين</button>
+        </div>
+
+        <div id="output">النتيجة هتظهر هنا...</div>
+    </div>
+
+    <script>
+        // دالة عكس الكلام
+        function reverseText() {
+            let text = document.getElementById('userInput').value;
+            let reversed = text.split('').reverse().join('');
+            document.getElementById('output').innerText = reversed || "اكتب حاجة الأول!";
+        }
+
+        // دالة النطق (الموبايل يتكلم)
+        function speakText() {
+            let text = document.getElementById('userInput').value;
+            if (!text) return alert("اكتب كلام عشان أنطقه!");
+            let msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'ar-SA';
+            window.speechSynthesis.speak(msg);
+        }
+
+        // دالة تغيير الديزاين (الألوان الجامدة)
+        let themes = ['default', 'white-theme', 'black-theme', 'party-theme'];
+        let currentTheme = 0;
+
+        function changeTheme() {
+            currentTheme = (currentTheme + 1) % themes.length;
+            document.getElementById('mainBody').className = themes[currentTheme];
+        }
+    </script>
+
+</body>
+</html>
